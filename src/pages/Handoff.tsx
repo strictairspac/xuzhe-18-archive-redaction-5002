@@ -6,6 +6,7 @@ import { useWorkspace, workspace } from '../store'
 import { Button, StatusPill } from '../library'
 import ResultPanel from '../components/ResultPanel'
 import SectionHead from '../components/SectionHead'
+import PrintBoard from '../components/PrintBoard'
 
 export default function Handoff() {
   const { runs, role, handoffs } = useWorkspace()
@@ -15,8 +16,9 @@ export default function Handoff() {
   const run = runs.find(row => row.id === selected) ?? runs[0]
   const signed = handoffs.find(handoff => handoff.runId === run?.id)
   return <main>
-    <SectionHead title={meta.modules[3]} hint="检查输入快照和演算结论，签发并导出交接凭证。" />
-    {run ? <div className="work-grid">
+    <SectionHead title={meta.modules[3]} hint="分批付印：在本页按原卷顺序排好卷段，依每行字数与每页行数分版，逐页锁定已印页；导出的页码、行号与遮盖位置以本页版面为准。" />
+    <PrintBoard preferredRunId={run?.id} />
+    {run ? <div className="work-grid handoff-grid">
       <div className="result-stack">
         <section className="panel"><h2>演算历史</h2><div className="run-list">{runs.map(row => <button key={row.id}
           className="run-choice" aria-pressed={run.id === row.id} onClick={() => { setSelected(row.id); setNote(''); setError('') }}>
@@ -35,6 +37,6 @@ export default function Handoff() {
         </section>
       </div>
       <ResultPanel result={run.result} />
-    </div> : <section className="empty">暂无结果。<Link className="app-link" to="/workbench">前往{meta.modules[2]}</Link></section>}
+    </div> : <section className="empty handoff-empty">暂无演算结果。分版区已装载演示样卷；也可前往<Link className="app-link" to="/workbench"> {meta.modules[2]}</Link>生成自己的遮盖预览。</section>}
   </main>
 }

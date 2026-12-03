@@ -26,7 +26,9 @@ export function evaluate(items: Item[], parameters: Parameters): Result {
     findings: results.map(({item, output, spans}) => ({
       id: item.id,
       title: item.name,
+      volume: String(item.values.volume ?? ''),
       detail: output,
+      spans,
       value: spans.length ? spans.map(hit => `${hit.start + 1}–${hit.end} ${hit.labels.join('/')}`).join(' · ') : '未匹配',
       tone: spans.length ? 'neutral' : 'good',
     })),

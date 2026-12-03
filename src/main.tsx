@@ -9,6 +9,7 @@ import '@fontsource/ibm-plex-mono/600.css'
 import './styles/base.css'
 import './styles/layout.css'
 import './styles/results.css'
+import './styles/print.css'
 
 applyTheme()
 createRoot(document.getElementById('app')!).render(
